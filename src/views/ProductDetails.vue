@@ -60,7 +60,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import productService from '../services/productService';
@@ -72,15 +72,16 @@ import Galleria from 'primevue/galleria';
 import ProgressSpinner from 'primevue/progressspinner';
 import Rating from 'primevue/rating';
 import Tag from 'primevue/tag';
+import type { Product } from '../models/Product';
 
 const route = useRoute();
-const product = ref(null);
+const product = ref<Product>();
 const loading = ref(true);
-const error = ref(null);
+const error = ref<any>(null);
 const { isFavorite, toggleFavorite } = useFavorites();
 
 onMounted(async () => {
-  const productId = route.params.id;
+  const productId: any = route.params.id;
   try {
     const response = await productService.getProductById(productId);
     product.value = response.data;
